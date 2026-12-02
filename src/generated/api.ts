@@ -13935,31 +13935,6 @@ export interface components {
             /** @description Whether any section was cut to the cap */
             truncated: boolean;
         };
-        /** @description What the IdP's SAML response said beside what was expected */
-        SamlResponseDiagnostics: {
-            /** @description Issuer the IdP's response named */
-            responseIssuer?: string | null;
-            /** @description Issuer the IdP's assertion named */
-            assertionIssuer?: string | null;
-            /** @description IdP entity ID configured on the connection */
-            expectedIssuer?: string | null;
-            /** @description Address the IdP sent the response to */
-            destination?: string | null;
-            /** @description Sign-in URL (ACS) configured on the connection */
-            expectedDestination?: string | null;
-            /** @description Audiences the assertion was restricted to, up to 5 */
-            audiences?: string[] | null;
-            /** @description Entity ID the connection gives the IdP (SP entity ID) */
-            expectedAudience?: string | null;
-            /** @description Request ID the IdP said it answered */
-            inResponseTo?: string | null;
-            /** @description ID of the sign-in request DevHelm sent */
-            expectedInResponseTo?: string | null;
-            /** @description SHA-256 fingerprint of the certificate the IdP signed with, lowercase hex */
-            signingCertificateSha256?: string | null;
-            /** @description SHA-256 fingerprints of the IdP certificates the connection trusts */
-            storedCertificateSha256?: string[] | null;
-        };
         /** @description A scheduled maintenance window from a vendor status page */
         ScheduledMaintenanceDto: {
             /**
@@ -15210,7 +15185,7 @@ export interface components {
             idpStatusCode?: string | null;
             /** @description Message the IdP sent with its refusal */
             idpStatusMessage?: string | null;
-            /** @description Entity ID the IdP's response was issued as */
+            /** @description Entity ID the IdP signed the assertion as */
             assertedIssuer?: string | null;
             /** @description Email address the IdP asserted */
             assertedEmail?: string | null;
@@ -15226,7 +15201,6 @@ export interface components {
              * @description When the IdP answered; null while pending
              */
             completedAt?: string | null;
-            samlResponse?: components["schemas"]["SamlResponseDiagnostics"] | null;
         };
         /** @description Email domains that sign in through the connection */
         SsoDomainDto: {
@@ -15321,7 +15295,6 @@ export interface components {
             idpStatusCode?: string | null;
             /** @description Address the viewer connected from; null when an admin acted */
             clientIp?: string | null;
-            samlResponse?: components["schemas"]["SamlResponseDiagnostics"] | null;
         };
         StatusPageAccessPolicyDto: {
             /**
