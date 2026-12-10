@@ -7215,7 +7215,7 @@ export interface components {
             /** @description Error message if the step failed */
             error?: string | null;
         };
-        /** @description Advisory source location. Untrusted, and unknown when omitted */
+        /** @description Advisory source location. Unknown when omitted */
         CodeSource: {
             /** @description Repository that produced this code */
             repo?: string | null;
@@ -7459,6 +7459,8 @@ export interface components {
              * @enum {string|null}
              */
             managedBy?: "DASHBOARD" | "CLI" | "TERRAFORM" | "MCP" | "API" | "GIT" | null;
+            /** @description Whether this channel is enabled and receives alerts (default: true) */
+            enabled?: boolean | null;
         };
         CreateApiKeyRequest: {
             /** @description Human-readable name to identify this API key */
@@ -8993,9 +8995,14 @@ export interface components {
             plan?: string | null;
             /**
              * @description Page where an admin can change the plan
-             * @example https://app.devhelm.io/dashboard/settings/billing
+             * @example https://app.devhelm.io/upgrade?plan=starter&gate=monitor_limit
              */
             upgradeUrl?: string | null;
+            /**
+             * @description Tier key of the cheapest plan that lifts this limit
+             * @example starter
+             */
+            requiredPlan?: string | null;
             /**
              * @description Role that can raise this limit
              * @example org admin
@@ -10481,6 +10488,7 @@ export interface components {
              */
             testRuns: number;
         };
+        /** @description Assertions evaluated against each check result; null on list responses */
         MonitorAssertionDto: {
             /** Format: uuid */
             id: string;
@@ -10490,7 +10498,7 @@ export interface components {
             config: components["schemas"]["BodyContainsAssertion"] | components["schemas"]["DnsExpectedCnameAssertion"] | components["schemas"]["DnsExpectedIpsAssertion"] | components["schemas"]["DnsMaxAnswersAssertion"] | components["schemas"]["DnsMinAnswersAssertion"] | components["schemas"]["DnsRecordContainsAssertion"] | components["schemas"]["DnsRecordEqualsAssertion"] | components["schemas"]["DnsResolvesAssertion"] | components["schemas"]["DnsResponseTimeAssertion"] | components["schemas"]["DnsResponseTimeWarnAssertion"] | components["schemas"]["DnsTtlHighAssertion"] | components["schemas"]["DnsTtlLowAssertion"] | components["schemas"]["DnsTxtContainsAssertion"] | components["schemas"]["HeaderValueAssertion"] | components["schemas"]["HeartbeatIntervalDriftAssertion"] | components["schemas"]["HeartbeatMaxIntervalAssertion"] | components["schemas"]["HeartbeatPayloadContainsAssertion"] | components["schemas"]["HeartbeatReceivedAssertion"] | components["schemas"]["IcmpPacketLossAssertion"] | components["schemas"]["IcmpReachableAssertion"] | components["schemas"]["IcmpResponseTimeAssertion"] | components["schemas"]["IcmpResponseTimeWarnAssertion"] | components["schemas"]["JsonPathAssertion"] | components["schemas"]["McpConnectsAssertion"] | components["schemas"]["McpHasCapabilityAssertion"] | components["schemas"]["McpMinToolsAssertion"] | components["schemas"]["McpProtocolVersionAssertion"] | components["schemas"]["McpResponseTimeAssertion"] | components["schemas"]["McpResponseTimeWarnAssertion"] | components["schemas"]["McpToolAvailableAssertion"] | components["schemas"]["McpToolCountChangedAssertion"] | components["schemas"]["RedirectCountAssertion"] | components["schemas"]["RedirectTargetAssertion"] | components["schemas"]["RegexBodyAssertion"] | components["schemas"]["ResponseSizeAssertion"] | components["schemas"]["ResponseTimeAssertion"] | components["schemas"]["ResponseTimeWarnAssertion"] | components["schemas"]["SslExpiryAssertion"] | components["schemas"]["StatusCodeAssertion"] | components["schemas"]["TcpConnectsAssertion"] | components["schemas"]["TcpResponseTimeAssertion"] | components["schemas"]["TcpResponseTimeWarnAssertion"];
             severity: string;
         };
-        /** @description New authentication configuration (full replacement) */
+        /** @description Authentication config; populated on single-monitor responses */
         MonitorAuthConfig: components["schemas"]["BearerAuthConfig"] | components["schemas"]["BasicAuthConfig"] | components["schemas"]["HeaderAuthConfig"] | components["schemas"]["ApiKeyAuthConfig"];
         MonitorAuthDto: {
             /** Format: uuid */
@@ -13871,7 +13879,7 @@ export interface components {
              */
             diff: number;
         };
-        /** @description Deprecated workspace runtime default */
+        /** @description Runtime profile containing this image */
         RuntimeProfileDto: {
             /** @description Runtime environment identifier */
             id: string;
@@ -15408,7 +15416,6 @@ export interface components {
             /** @description Human-readable status page name */
             statusPageName: string;
         };
-        /** @description Updated branding configuration; null preserves current */
         StatusPageBranding: {
             /** @description URL for the logo image displayed in the header */
             logoUrl?: string | null;
@@ -15543,6 +15550,7 @@ export interface components {
             /** Format: date-time */
             updatedAt: string;
         };
+        /** @description The custom domain, for domain rows */
         StatusPageCustomDomainDto: {
             /** Format: uuid */
             id: string;
@@ -15564,6 +15572,7 @@ export interface components {
             updatedAt: string;
             primary: boolean;
         };
+        /** @description The status page, for status page rows */
         StatusPageDto: {
             /** Format: uuid */
             id: string;
@@ -16348,7 +16357,7 @@ export interface components {
             droppedUnconfirmed: number;
         };
         StreamingResponseBody: Record<string, never>;
-        /** @description Environment containing this value */
+        /** @description Environment associated with this monitor; null when unassigned */
         Summary: {
             /** Format: uuid */
             id: string;
