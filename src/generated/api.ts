@@ -8808,6 +8808,11 @@ export interface components {
             defaultValue: number;
             /** @description Whether this entitlement has an org-level override */
             overridden: boolean;
+            /**
+             * Format: int64
+             * @description Value once the trial ends; null when no trial is live
+             */
+            afterTrialValue?: number | null;
         };
         /** @description Full entitlement state for an organization: resolved limits, usage, and trial info */
         EntitlementResponse: {
