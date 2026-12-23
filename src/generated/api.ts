@@ -15489,6 +15489,8 @@ export interface components {
             serviceName?: string | null;
             /** @description Effective display status (incident > active override > binding) */
             currentStatus: string;
+            /** @description True when the component's monitor is paused, so currentStatus says nothing; absent otherwise */
+            notMonitored?: boolean | null;
             /** @description Active timed override status; null when unset or expired */
             overrideStatus?: string | null;
             /** @description Optional operator reason for the active override */
@@ -15544,6 +15546,8 @@ export interface components {
              * @default OPERATIONAL
              */
             status: string;
+            /** @description True when every component in the group is not monitored, so status says nothing; absent otherwise */
+            notMonitored?: boolean | null;
             /**
              * Format: int32
              * @description Number of components in the group (default: 0)
@@ -15601,6 +15605,8 @@ export interface components {
             /** Format: int64 */
             subscriberCount?: number | null;
             overallStatus?: string | null;
+            /** @description True when every component counted in the overall status is not monitored; absent otherwise */
+            notMonitored?: boolean | null;
             openIncident?: components["schemas"]["StatusPageOpenIncidentSummaryDto"] | null;
             /** @description Source that created/owns this status page: DASHBOARD, GIT, TERRAFORM, MCP or API. Null on pages created before this attribution column existed. */
             managedBy?: string | null;
