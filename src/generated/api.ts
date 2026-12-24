@@ -15704,6 +15704,8 @@ export interface components {
             /** @description How the person came onto the page */
             source: string;
             ssoConnection?: components["schemas"]["SsoConnectionDto"] | null;
+            /** @description Whether an invite was ever sent to the person */
+            inviteSent?: boolean | null;
         };
         StatusPageEndUserInviteDto: {
             /**
@@ -16353,7 +16355,7 @@ export interface components {
         StatusPageVisibilityChangePreviewDto: {
             /**
              * Format: int32
-             * @description Email subscribers that become invited end users
+             * @description Email subscribers that become end users
              */
             convertedSubscribers: number;
             /**
@@ -16366,6 +16368,11 @@ export interface components {
              * @description Unconfirmed sign-ups that are dropped
              */
             droppedUnconfirmed: number;
+            /**
+             * Format: int32
+             * @description Converted subscribers whose email domain no SSO connection signs in
+             */
+            convertedWithoutSso?: number | null;
         };
         StreamingResponseBody: Record<string, never>;
         /** @description Environment associated with this monitor; null when unassigned */
