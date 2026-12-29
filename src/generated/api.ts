@@ -15618,6 +15618,8 @@ export interface components {
              */
             unresolvedReminderMinutes?: number | null;
             emailSender: components["schemas"]["StatusPageEmailSenderDto"];
+            /** @description Whether the page may appear in search; false keeps it hidden whatever noIndex is */
+            searchIndexingAllowed?: boolean | null;
             /** Format: date-time */
             createdAt: string;
             /** Format: date-time */
